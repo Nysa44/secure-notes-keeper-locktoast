@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Secure Notes Keeper — AES‑GCM</title>
+  <meta name="color-scheme" content="light dark" />
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 12a7 7 0 0 1 14 0c0 2.5-.94 4.04-2.2 5.13-1.29 1.1-3 1.87-4.79 3.02-1.79-1.15-3.5-1.92-4.79-3.02C5.94 16.04 5 14.5 5 12Z" stroke="#111827" stroke-width="1.5"/>
+          <circle cx="12" cy="12" r="3" fill="#111827"/>
+        </svg>
+      </div>
+      <div>
+        <div class="title">Secure Notes Keeper</div>
+        <div class="subtitle">Local-first, AES-GCM Encrypted Notes.</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="btn-lock" class="btn ghost" title="Lock (clear key from memory)">🔒 Lock</button>
+      <button id="btn-export" class="btn ghost" title="Export encrypted backup" disabled>⬇️ Export</button>
+      <label id="import-label" class="btn ghost disabled" title="Import backup JSON" aria-disabled="true">
+        ⬆️ Import <input id="file-import" type="file" accept="application/json" hidden disabled />
+      </label>
+      <button id="btn-add" class="btn" title="Add a note" disabled>＋ New Note</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" style="margin-bottom:14px">
+      <div class="auth">
+        <div class="field">
+          <label for="password">Master Password</label>
+          <input id="password" class="input" type="password" placeholder="Set or enter your master password"/>
+        </div>
+        <button id="btn-unlock" class="btn">Unlock</button>
+        <span id="auth-state" class="pill">🔒 Locked</span>
+        <div class="pill" title="Encryption details">🔐 AES‑256‑GCM • PBKDF2‑SHA‑256 • 200k rounds</div>
+      </div>
+      <div class="toolbar">
+        <div class="left" style="width:100%;margin-top:12px">
+          <input id="search" class="input search" placeholder="Search notes (title & content) — press / to focus"/>
+        </div>
+      </div>
+    </section>
+
+    <section id="notes" class="grid"></section>
+
+    <div class="footer">
+      Tip: <span class="kbd">Ctrl/Cmd + Enter</span> to save in dialogs • Everything is stored locally in your browser's storage.
+    </div>
+  </main>
+
+  <dialog id="note-modal">
+    <form method="dialog" id="note-form">
+      <div class="modal-head">
+        <strong id="modal-title">New Note</strong>
+        <button type="button" id="close-modal" class="btn small ghost">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>Title</label>
+          <input id="note-title" class="input" placeholder="e.g., Project ideas" required />
+        </div>
+        <div class="field">
+          <label>Content</label>
+          <textarea id="note-content" class="input textarea" placeholder="Write your secret…" required></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" id="btn-delete" class="btn small ghost" style="margin-right:auto;display:none">🗑️ Delete</button>
+        <button value="cancel" class="btn small ghost">Cancel</button>
+        <button value="confirm" class="btn small">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="note-card">
+    <article class="note">
+      <div style="display:flex;align-items:center;gap:8px;justify-content:space-between">
+        <h3 data-ref="title"></h3>
+        <span class="chip"><span class="tag"></span> AES‑GCM</span>
+      </div>
+      <div class="meta" data-ref="meta"></div>
+      <div class="chips" data-ref="preview"></div>
+      <div class="row">
+        <button class="btn small ghost" data-action="open">✏️ Open</button>
+        <button class="btn small ghost" data-action="copy">📋 Copy</button>
+        <button class="btn small ghost" data-action="recolor">🎨 Color</button>
+      </div>
+    </article>
+  </template>
+
+  <script type="module" src="src/app.js?v=toast3"></script>
+</body>
+</html>
